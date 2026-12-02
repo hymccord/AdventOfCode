@@ -196,7 +196,7 @@ abstract class ASolution : ISolution
         string input = string.Empty;
 
         string? basePath = Directory.GetCurrentDirectory();
-        while (basePath is not null && !File.Exists(Path.Combine(basePath, "AdventOfCode.sln")))
+        while (basePath is not null && !File.Exists(Path.Combine(basePath, "AdventOfCode.slnx")))
         {
             basePath = Directory.GetParent(basePath)?.FullName;
         }

@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 using Spectre.Console.Cli;
 
 namespace AdventOfCode;
-internal class UpdateCommand : AsyncCommand<YearAndDayCommandSettings>
+internal sealed class UpdateCommand : AsyncCommand<YearAndDayCommandSettings>
 {
-    public override async Task<int> ExecuteAsync(CommandContext context, YearAndDayCommandSettings settings)
+    protected override async Task<int> ExecuteAsync(CommandContext context, YearAndDayCommandSettings settings, CancellationToken cancellationToken)
     {
         await Task.CompletedTask;
 
@@ -30,7 +30,7 @@ internal class UpdateCommand : AsyncCommand<YearAndDayCommandSettings>
         string dayFile = Path.Combine(yearDir, $"Day{day:D2}.cs");
         if (!Directory.Exists(dayFile))
         {
-            await File.WriteAllTextAsync(dayFile, GenerateTemplate(year, day));
+            await File.WriteAllTextAsync(dayFile, GenerateTemplate(year, day), cancellationToken);
         }
 
         return 0;

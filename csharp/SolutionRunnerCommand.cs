@@ -9,7 +9,7 @@ using Spectre.Console.Cli;
 
 namespace AdventOfCode;
 
-internal class SolutionRunnerCommand : Spectre.Console.Cli.AsyncCommand<SolutionRunnerCommand.Settings>
+internal sealed class SolutionRunnerCommand : Spectre.Console.Cli.AsyncCommand<SolutionRunnerCommand.Settings>
 {
     public class Settings : CommandSettings
     {
@@ -33,7 +33,7 @@ internal class SolutionRunnerCommand : Spectre.Console.Cli.AsyncCommand<Solution
         _hostApplicationLifetime = hostApplicationLifetime;
     }
 
-    public override async Task<int> ExecuteAsync(CommandContext context, Settings settings)
+    protected override async Task<int> ExecuteAsync(CommandContext context, Settings settings, CancellationToken cancellationToken)
     {
         ISolution solution = _solutionCollector.GetSolution(settings.Year.IsSet ? settings.Year.Value : null, settings.Day.IsSet ? settings.Day.Value : null);
 
@@ -43,7 +43,7 @@ internal class SolutionRunnerCommand : Spectre.Console.Cli.AsyncCommand<Solution
             return 1;
         }
 
-        await solution.RunAsync(_session, _hostApplicationLifetime.ApplicationStopping);
+        await solution.RunAsync(_session, cancellationToken);
 
         return 0;
     }

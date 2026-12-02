@@ -15,7 +15,7 @@ builder.Configuration.AddUserSecrets<Program>();
 builder.Services.AddTransient<ISolutionCollector, SolutionCollector>();
 builder.Services.Scan(static scan => scan
     .FromAssemblyOf<ISolution>()
-    .AddClasses(static classes => classes.AssignableTo<ISolution>())
+    .AddClasses(static classes => classes.AssignableTo<ISolution>(), publicOnly: false)
         .As<ISolution>()
         .WithTransientLifetime());
 builder.Services.AddSpectreConsole<SolutionRunnerCommand>(args, configurator =>
