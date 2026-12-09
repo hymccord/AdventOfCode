@@ -50,14 +50,66 @@ internal class Day04 : ASolution
     {
         var veryLongString = string.Join("", InputByNewLine);
 
+        for (int chunkSize = 1; chunkSize < veryLongString.Length; chunkSize++)
+        {
+            bool valid = true;
+            for (int col = 0; col < chunkSize && valid; col++)
+            {
+                char limitingInstruction = '?';
+                int numRows = veryLongString.Length / chunkSize;
+                for (int row = 0; row < numRows; row++)
+                {
+                    var index = row * chunkSize + col;
+                    if (index > veryLongString.Length)
+                    {
+                        continue;
+                    }
+
+                    char currentInstruction = veryLongString[index];
+                    if (currentInstruction == '?')
+                    {
+                        continue;
+                    }
+                    else if (limitingInstruction == '?')
+                    {
+                        limitingInstruction = currentInstruction;
+                    }
+                    else if (limitingInstruction != currentInstruction)
+                    {
+                        valid = false;
+                        break;
+                    }
+                }
+            }
+
+            if (valid)
+            {
+                return chunkSize;
+            }
+        }
+
+        return null;
+
+#pragma warning disable 0162
+        // original linq code
         for (int i = 1; i < veryLongString.Length; i++)
         {
+            for (int index = 0; index < veryLongString.Length; index++)
+            {
+                char currentLetter = veryLongString[index];
+            }
+
             var chunks = veryLongString.Chunk(i);
 
             bool valid = true;
             for (int j = 0; j < i && valid; j++)
             {
-                valid &= chunks.Where(arr => arr.Length > j).Select(arr => arr[j]).Where(c => c != '?').ToHashSet().Count <= 1;
+                valid &= chunks
+                    .Where(arr => arr.Length > j)
+                    .Select(arr => arr[j])
+                    .Where(c => c != '?')
+                    .ToHashSet()
+                    .Count <= 1;
             }
 
             if (valid)
@@ -67,6 +119,7 @@ internal class Day04 : ASolution
         }
 
         return null;
+#pragma warning restore
     }
 
     private static List<char[]> GetSliceCombinations(char[] slice)
