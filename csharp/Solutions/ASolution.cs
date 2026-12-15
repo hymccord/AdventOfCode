@@ -13,8 +13,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.Win32.SafeHandles;
 
-using Nito.AsyncEx;
-
 using Spectre.Console;
 
 using Windows.Win32;
