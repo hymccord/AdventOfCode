@@ -1,15 +1,12 @@
 ﻿#nullable enable
-using System;
 using System.Collections;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
-using System.Runtime.CompilerServices;
 
 using AdventOfCode.Options;
 
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using Microsoft.Win32.SafeHandles;
 
@@ -153,7 +150,12 @@ abstract class ASolution : ISolution
             if (example.PartOne is not null)
             {
                 _part1 = SolvePartOne();
-                bool correct = example.PartOne == Convert.ToInt64(_part1);
+                bool correct = example.PartOne switch
+                {
+                    long l => l == Convert.ToInt64(_part1),
+                    Point p => p == (Point)_part1
+                };
+
                 allCorrect &= correct;
                 var color = correct ? "green" : "red";
                 if (_part1 is null)
@@ -169,7 +171,11 @@ abstract class ASolution : ISolution
             if (example.PartTwo is not null)
             {
                 _part2 = SolvePartTwo();
-                bool correct = example.PartTwo == Convert.ToInt64(_part2);
+                bool correct = example.PartTwo switch
+                {
+                    long l => l == Convert.ToInt64(_part1),
+                    Point p => p == (Point)_part2
+                };
                 allCorrect &= correct;
                 var color = correct ? "green" : "red";
                 if (_part2 is null)
@@ -265,7 +271,7 @@ abstract class ASolution : ISolution
 
     public class ExampleInput
     {
-        public ExampleInput(string input, long? partOne = null, long? partTwo = null)
+        public ExampleInput(string input, Answer? partOne = null, Answer? partTwo = null)
         {
             Input = input;
             PartOne = partOne;
@@ -273,9 +279,11 @@ abstract class ASolution : ISolution
         }
 
         public string Input { get; }
-        public long? PartOne { get; }
-        public long? PartTwo { get; }
+        public Answer? PartOne { get; }
+        public Answer? PartTwo { get; }
     }
+
+    public union Answer(long, Point);
 
     #region Utility Structs
 
@@ -458,6 +466,12 @@ abstract class ASolution : ISolution
             var xDiff = X - p.X;
             var yDiff = Y - p.Y;
             return Math.Sqrt(xDiff * xDiff + yDiff * yDiff);
+        }
+
+        public static Point Parse(string value)
+        {
+            (var left, var right) = value.SplitInTwo(',');
+            return new Point(int.Parse(left), int.Parse(right));
         }
 
         public static Point North = new(0, -1);
