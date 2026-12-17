@@ -153,7 +153,8 @@ abstract class ASolution : ISolution
                 bool correct = example.PartOne switch
                 {
                     long l => l == Convert.ToInt64(_part1),
-                    Point p => p == (Point)_part1
+                    Point p => p == (Point)_part1,
+                    string s => s == _part1.ToString()
                 };
 
                 allCorrect &= correct;
@@ -174,7 +175,8 @@ abstract class ASolution : ISolution
                 bool correct = example.PartTwo switch
                 {
                     long l => l == Convert.ToInt64(_part1),
-                    Point p => p == (Point)_part2
+                    Point p => p == (Point)_part2,
+                    string s => s == _part2.ToString()
                 };
                 allCorrect &= correct;
                 var color = correct ? "green" : "red";
@@ -283,7 +285,7 @@ abstract class ASolution : ISolution
         public Answer? PartTwo { get; }
     }
 
-    public union Answer(long, Point);
+    public union Answer(long, Point, string);
 
     #region Utility Structs
 
